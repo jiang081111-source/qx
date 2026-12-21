@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="zh-Tw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>晴緒</title>
+    <link rel="stylesheet" href="style.css">
+
+
+
+    <!-- ========================================================== -->
+    <!--                             -->
+    <!-- ========================================================== -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init("cGFrpp54oX8i8K9ua"); // 】
+        })();
+    </script>
+
+
+
+    <style>
+      
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            font-family: 'Microsoft JhengHei', sans-serif;
+            background: #000;
+            overflow: hidden !important; /*
+        }
+
+        .book-container {
+            position: relative;
+            width: 100vw;
+            height: calc(100vh - 90px);
+            overflow: hidden;
+        }
+
+        .page {
+            position: absolute;
+            top: 0; left: 0; width: 100vw; height: 100%;
+            display: none;
+            overflow: hidden;
+            align-items: center;
+            justify-content: center;
+        }
+        .page.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 👈 修復聯絡資訊頁面排版，使其置中且不跑版 */
+        #page-8 {
+            align-items: center !important;
+            justify-content: center !important;
+            box-sizing: border-box;
+        }
+        #page-8 .end-content-centered {
+            position: relative !important;
+            transform: none !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        /* 恢復角色頁面右側文字面板為原版扎實的白色卡片框 */
+        .desc-box {
+            background: #ffffff !important;
+            border-radius: 20px !important;
+            padding: 25px !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+        }
+
+        .game-wrapper {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            overflow: hidden;
+        }
+
+        #game-intro-overlay, #game-quiz-modal, #game-victory-overlay, #game-over-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.88);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 35;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .game-canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #000;
+            z-index: 5;
+        }
+
+        #game-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 計分板 (置於頂部正中央) */
+        .game-hud {
+            position: absolute;
+            top: 130px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+            background: rgba(0,0,0,0.75);
+            padding: 12px 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.5);
+            z-index: 25;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.9);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        /* 底部虛擬控制按鈕列 (按鈕符號改為淺藍色) */
+        .game-controls-bar {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 50px;
+            z-index: 20;
+            box-sizing: border-box;
+            pointer-events: none;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 20px;
+            pointer-events: auto;
+        }
+
+        .ctrl-btn {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 35px;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #48cae4;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            transition: transform 0.1s, background 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .ctrl-btn:active {
+            transform: scale(0.92);
+            background: #caf0f8;
+            color: #0077b6;
+        }
+
+        /* ========================================================== */
+        /* 🛠️ [上行導航列與 Logo 專屬樣式] 導航放大、字體放大、Logo 圖片放大填滿 */
+        /* ========================================================== */
+        .top-navbar {
+            position: relative;
+            z-index: 40;
+            width: 100%;
+            background: #ffffff !important; 
+            height: 90px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            padding: 0 40px 0 250px; 
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            box-sizing: border-box;
+            border-radius: 0 !important;
+        }
+
+        .nav-item {
+            color: #48cae4 !important; 
+            font-size: 1.15rem !important; 
+            font-weight: bold !important;
+            background: transparent;
+            border: none;
+            padding: 10px 18px !important; 
+            border-radius: 15px !important;
+            cursor: pointer;
+            transition: color 0.2s, background 0.2s;
+        }
+        .nav-item:hover, .nav-item.active {
+            color: #0077b6 !important;
+            background: rgba(72, 202, 228, 0.2) !important;
+        }
+
+        /* Logo 框與內部圖片強制放大填滿貼合，固定大小不變大 */
+        .logo-circle {
+            position: absolute !important;
+            top: -12px !important;
+            left: 20px !important;
+            z-index: 60;
+            background: #ffffff !important;
+            border: 6px solid #ffffff !important;
+            border-radius: 50% !important;
+            box-shadow: none !important;
+            width: 175px !important;  
+            height: 175px !important; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transform: none !important;
+            transition: opacity 0.2s;
+        }
+        .logo-circle:hover {
+            opacity: 0.9;
+        }
+        .logo-circle img {
+            width: 120% !important;  
+            height: 120% !important; 
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: contain !important;
+            background: transparent !important;
+        }
+
+        .quiz-option-btn:hover {
+            opacity: 1 !important;
+            visibility: visible !important;
+            display: block !important;
+            background: #ff8fab !important;
+            color: white !important;
+        }
+
+        #quiz-user-comment {
+            border: 3px solid #ff477e !important;
+            background: #fff9fb !important;
+            color: #333 !important;
+            font-weight: bold;
+        }
+        #quiz-user-comment::placeholder {
+            color: #ff477e !important;
+            opacity: 1 !important;
+            font-weight: bold;
+        }
+
+        .quiz-prev-btn {
+            background: transparent !important;
+            color: #333 !important;
+            border: 2px solid #ff477e !important;
+            padding: 10px 25px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            transition: all 0.2s ease;
+        }
+        .quiz-prev-btn:hover {
+            background: #ff477e !important;
+            color: white !important;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(255,71,126,0.3);
+        }
+
+        /* ========================================================== */
+        /* 🛠️ [專屬心理測驗頁面修復] 嚴格限定只在第 7 頁生效，不影響其他頁面   */
+        /* ========================================================== */
+        #page-6 .quiz-layout {
+            position: absolute !important;
+            top: 52% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            width: 90% !important;
+            max-width: 850px !important; 
+            background: #ffffff !important;
+            padding: 40px !important;
+            border-radius: 25px !important;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25) !important;
+            text-align: center;
+            z-index: 10;
+            box-sizing: border-box;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        #page-6 #quiz-box {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            width: 100% !important;
+        }
+
+        .match-result-card {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<!-- 🔊 上方導航列點擊音效（獨立附加，不修改原有程式碼） -->
+<script>
+(function () {
+    var navClickSound = new Audio("image/cartoon-click.mp3"); // 👈 改成你的點擊音效檔路徑
+    navClickSound.preload = "auto";
+
+    document.addEventListener("click", function (event) {
+        var clickedNav = event.target.closest(".top-navbar .nav-item, .top-navbar .nav-circle");
+        if (!clickedNav) return;
+
+        try {
+            navClickSound.currentTime = 0;
+            var playPromise = navClickSound.play();
+            if (playPromise && typeof playPromise.catch === "function") {
+                playPromise.catch(function () {});
+            }
+        } catch (err) {}
+    }, true);
+})();
+</script>
+<!-- 🔍 放大角色右側說明框文字（獨立附加，不修改原有程式碼） -->
+<style>
+.desc-box,
+.desc-box p,
+.right-panel .desc-box,
+.right-panel .desc-box p {
+    font-size: 1.5rem !important;
+    line-height: 1.7 !important;
+}
+</style>
+<body>
+
+    <!-- 全域背景音樂 -->
+    <audio id="bg-music" src="image/background.mp3" autoplay loop></audio>
+
+    <!-- 🎵 [遊戲專屬音樂設定區] -->
+    <audio id="game-music" src="image/game.mp3" loop></audio>
+
+
+
+
+
+
+    <!-- 🔊 [遊戲事件音效設定區] -->
+    <audio id="sound-sun" src="image/金幣.mp3" preload="auto"></audio>
+    <audio id="sound-sprout" src="image/button03b.mp3" preload="auto"></audio>
+    <audio id="sound-hazard" src="image/powerup02.mp3" preload="auto"></audio>
+    <audio id="sound-victory" src="image/victory.mp3" preload="auto"></audio>
+
+
+
+
+
+
+
+
+
+
+    <!-- 頂部純白導航列與放大凸出 Logo -->
+    <header class="top-navbar">
+        <div class="nav-circle logo-circle" id="logo-trigger" onclick="playLogoAnimatio()" title="播放專屬動畫">
+            <img src="image/logo2.PNG" alt="品牌Logo" draggable="false">
+        </div>
+
+        <nav class="nav-menu">
+              <button class="nav-circle nav-item active" onclick="goToPage(0)">首頁</button>
+            <button class="nav-circle nav-item" onclick="goToPage(1)">角色1</button>
+            <button class="nav-circle nav-item" onclick="goToPage(2)">角色2</button>
+            <button class="nav-circle nav-item" onclick="goToPage(3)">角色3</button>
+            <button class="nav-circle nav-item" onclick="goToPage(4)">角色4</button>
+            <button class="nav-circle nav-item" onclick="goToPage(5)">晴緒陪伴者</button>
+            <button class="nav-circle nav-item" onclick="goToPage(6)">晴緒便利貼</button>
+            <button class="nav-circle nav-item" onclick="goToPage(7)">天氣冒險</button>
+            <button class="nav-circle nav-item" onclick="goToPage(8)">聯絡我們</button>
+        </nav>
+
+        </nav>
+    </header>
+
+    <!-- Logo 動畫遮罩 -->
+    <div id="logo-anim-overlay" class="anim-overlay">
+        <video id="logo-anim-video" src="image/logo-anim.mp4" playsinline muted></video>
+    </div>
+
+    <!-- 吉祥物短片遮罩 -->
+    <div id="pet-anim-overlay" class="anim-overlay">
+        <video id="pet-anim-video" playsinline></video>
+    </div>
+
+    <div class="book-container">
+
+        <!-- 首頁 (第 1 頁) -->
+        <div class="page active" id="page-0">
+            <video class="bg-video" autoplay muted loop playsinline><source src="image/background.mp4" type="video/mp4"></video>
+            <div class="home-content">
+                <img src="image/logo.png" class="logo-placeholder" alt="LOGO" draggable="false">
+                <p class="home-intro">情緒如天氣，時晴、時雨，也時而陰霾。<br>那些日常裡微小的感受，都值得被看見。</p>
+            </div>
+        </div>
+
+        <!-- 角色頁 1 (第 2 頁) -->
+        <div class="page" id="page-1">
+            <video class="bg-video" autoplay muted loop playsinline><source src="image/background.mp4" type="video/mp4"></video>
+            <div class="character-layout">
+                <div class="left-panel">
+                    <div class="character-box" onclick="toggleDialogue(this)">
+                        <img src="image/IMG_1547.PNG" class="character-img" alt="角色1" draggable="false">
+                        <div class="dialogue-box">這一天的心情是否如音樂般複雜又捉摸不定呢？</div>
+                    </div>
+                </div>
+                <div class="right-panel">
+                      <div class="name-box"><h2>小喨</h2></div>
+                    <div class="desc-box"><p> <strong>天氣：</strong>雷雨<br><br>
+                            <strong>MBTI：</strong>ISFJ<br><br>
+                            <strong>性格：</strong>敏感謹慎<br><br>
+                            <strong>情緒：</strong>焦慮不安
+</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 角色頁 2 (第 3 頁) -->
+        <div class="page" id="page-2">
+            <video class="bg-video" autoplay muted loop playsinline><source src="image/background.mp4" type="video/mp4"></video>
+            <div class="character-layout">
+                <div class="left-panel">
+                    <div class="character-box" onclick="toggleDialogue(this)">
+                        <img src="image/IMG_1549.PNG" class="character-img" alt="角色2" draggable="false">
+                        <div class="dialogue-box">今日的心情就如同彩虹如此繽紛美麗！</div>
+                    </div>
+                </div>
+                <div class="right-panel">
+                     <div class="name-box"><h2>小虹</h2></div>
+                    <div class="desc-box"><p><strong>天氣：</strong>晴天<br><br>
+                            <strong>MBTI：</strong>ENFP<br><br>
+                            <strong>性格：</strong>開朗活潑<br><br>
+                            <strong>情緒：</strong>開心樂觀</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 角色頁 3 (第 4 頁) -->
+        <div class="page" id="page-3">
+            <video class="bg-video" autoplay muted loop playsinline><source src="image/background.mp4" type="video/mp4"></video>
+            <div class="character-layout">
+                <div class="left-panel">
+                    <div class="character-box" onclick="toggleDialogue(this)">
+                        <img src="image/IMG_1550.PNG" class="character-img" alt="角色3" draggable="false">
+                        <div class="dialogue-box">是否因為面對了新的人事物而感到煩惱？</div>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="name-box"><h2>小雪</h2></div>
+<div class="desc-box"><p> <strong>天氣：</strong>初雪<br><br>
+
+               <p><strong>MBTI：</strong>INFP<br><br>
+                            <strong>性格：</strong>內向期待<br><br>
+                            <strong>情緒：</strong>好奇感性</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 角色頁 4 (第 5 頁) -->
+        <div class="page" id="page-4">
+            <video class="bg-video" autoplay muted loop playsinline><source src="image/background.mp4" type="video/mp4"></video>
+            <div class="character-layout">
+                <div class="left-panel">
+                    <div class="character-box" onclick="toggleDialogue(this)">
+                        <img src="image/IMG_1690.PNG" class="character-img" alt="角色4" draggable="false">
+                        <div class="dialogue-box">如此憂鬱的今天 是否和陰天脫不了關係</div>
+                    </div>
+                </div>
+                <div class="right-panel">
+                   <div class="name-box"><h2>小陰</h2></div>
+                    <div class="desc-box"><p> <strong>天氣：</strong>陰天<br><br>
+                            <strong>MBTI：</strong>INFJ<br><br>
+                            <strong>性格：</strong>深思熟慮<br><br>
+                            <strong>情緒：</strong>沉著冷靜
+                        </p></div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 吉祥物展示頁 (第 6 頁) -->
+        <div class="page" id="page-5">
+            <video class="bg-video" autoplay muted loop playsinline><source src="image/background.mp4" type="video/mp4"></video>
+            <div class="mascot-wrapper">
+                <div class="character-layout mascot-top">
+                    <div class="left-panel">
+                        <div class="character-box" onclick="toggleDialogue(this)">
+                            <img src="image/1111.PNG.PNG" class="character-img" alt="吉祥物" draggable="false">
+                            <div class="dialogue-box">我是陪伴大家的天氣精靈！</div>
+                        </div>
+                    </div>
+                    <div class="right-panel">
+                        <div class="name-box"><h2>晴緒陪伴者</h2></div>
+                        <div class="desc-box"><p><strong>特性：</strong>感應情緒波動，隨著天氣變換造型。</p></div>
+                    </div>
+                </div>
+                <div class="mascot-gallery">
+                    <div class="gallery-item" "><img src="image/1812.PNG.PNG" alt="短片1"><span>轟隆</span></div>
+                    <div class="gallery-item" "><img src="image/1813.PNG.png" alt="短片2"><span>閃閃</span></div>
+                    <div class="gallery-item" "><img src="image/1814.PNG.png" alt="短片3"><span>飄飄</span></div>
+                    <div class="gallery-item"> <img src="image/1815.PNG.PNG" alt="短片4"><span>呼Ru</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 心理測驗系統 (第 7 頁) -->
+        <div class="page" id="page-6">
+            <video class="bg-video" autoplay muted loop playsinline><source src="image/background.mp4" type="video/mp4"></video>
+            <div class="quiz-layout">
+                <div class="quiz-box" id="quiz-box"></div>
+                <div class="quiz-result-area" id="quiz-result-area" style="display: none;">
+                    <div class="match-result-card">
+                        <h3>記錄下今日的晴緒便利貼</h3>
+                        <div class="matched-character-info">
+                            <img id="matched-char-img" src="" alt="配對角色">
+                            <h2 id="matched-char-name">角色名稱</h2>
+                        </div>
+                    </div>
+                    <div class="quiz-comment-section">
+                        <div class="quiz-comment-input">
+                            <input type="text" id="quiz-user-comment" placeholder="請在此輸入想說的話..." autocomplete="off">
+                            <button onclick="submitQuizComment()">送出留言</button>
+                        </div>
+                        <div class="quiz-comment-grid" id="quiz-comment-grid"></div>
+                    </div>
+                    <button class="restart-btn" onclick="resetQuiz()">重新測驗</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 天氣冒險全螢幕跑酷遊戲頁 (第 8 頁 - 聯絡我們的上一頁) -->
+        <div class="page" id="page-7">
+            <div class="game-wrapper">
+                
+                <!-- 遊戲說明遮罩 -->
+                <div id="game-intro-overlay">
+                    <h2 style="font-size: 3.5rem; color: #ff8fab; margin-bottom: 20px;">☀️晴緒大冒險🌧️</h2>
+                    <p style="font-size: 1.3rem; max-width: 750px; line-height: 1.6; margin-bottom: 30px;">
+                        <b>🎮 遊戲操作說明：</b><br>
+                        • 使用鍵盤 <b>W / A / D / 左右箭頭</b> 或下方虛擬按鈕移動與跳躍。<br>
+                        • 支援<b>二段連續跳躍</b>（連按兩次 W 或上箭頭），助你跳上高處平台與避開<b>雨雲障礙物</b>！<br>
+                        • 碰觸小豆芽以獲取晴緒知識及更更多分數吧！<br>
+                        • ⚠️️ <b>通關條件：分數必須達到 200 分以上</b>，才可以觸發終點通關！
+                    </p>
+                    <button onclick="startGame()" style="background: #ff8fab; color: white; border: none; padding: 18px 50px; font-size: 1.5rem; font-weight: bold; border-radius: 30px; cursor: pointer; box-shadow: 0 8px 25px rgba(255,143,171,0.6);">開始冒險</button>
+                </div>
+
+                <!-- 內嵌科普問答與解析彈窗 -->
+                <div id="game-quiz-modal" style="display: none;">
+                    <div style="background: white; color: #333; padding: 45px; border-radius: 30px; max-width: 650px; width: 90%; text-align: left; box-shadow: 0 15px 50px rgba(0,0,0,0.6);">
+                        <h3 id="modal-title" style="color: #ff477e; margin-bottom: 20px; font-size: 2rem;">🌱 小豆芽知識站</h3>
+                        <p id="modal-text" style="font-size: 1.3rem; margin-bottom: 25px; line-height: 1.6;"></p>
+                        <div id="modal-options" style="display: flex; flex-direction: column; gap: 15px;"></div>
+                    </div>
+                </div>
+
+                <!-- 遊戲失敗重試遮罩 -->
+                <div id="game-over-overlay" style="display: none;">
+                    <div style="background: white; color: #333; padding: 45px; border-radius: 30px; max-width: 550px; width: 90%; text-align: center; box-shadow: 0 15px 50px rgba(0,0,0,0.6);">
+                        <h2 style="font-size: 2.8rem; color: #ff6b6b; margin-bottom: 15px;">💥 哎呀！碰到雨雲障礙物了！</h2>
+                        <p style="font-size: 1.3rem; color: #555; margin-bottom: 25px; line-height: 1.5;">別擔心，冒險才剛開始，點擊下方按鈕重新挑戰吧！</p>
+                        <button onclick="restartGameFromFail()" style="background: #ff8fab; color: white; border: none; padding: 15px 40px; font-size: 1.3rem; font-weight: bold; border-radius: 20px; cursor: pointer; box-shadow: 0 5px 15px rgba(255,143,171,0.5);">重新開始</button>
+                    </div>
+                </div>
+
+                <!-- 遊戲勝利遮罩 -->
+                <div id="game-victory-overlay" style="display: none;">
+                    <h2 style="font-size: 3.5rem; color: #51cf66; margin-bottom: 20px;">🎉 驚奇大冒險通關成功！</h2>
+                    <img src="image/finish.png" alt="終點圖片" style="width: 200px; height: 200px; object-fit: contain; margin-bottom: 20px;" onerror="this.style.display='none'">
+                    <p id="final-score-text" style="font-size: 1.8rem; margin-bottom: 35px;"></p>
+                    <button onclick="restartGame()" style="background: #ff8fab; color: white; border: none; padding: 15px 40px; font-size: 1.4rem; font-weight: bold; border-radius: 20px; cursor: pointer;">再次挑戰</button>
+                </div>
+
+                <!-- 100% 全螢幕主容器與畫布 -->
+                <div class="game-canvas-container">
+                    <canvas id="game-canvas"></canvas>
+                </div>
+
+                <!-- 頂部中央計分板 -->
+                <div class="game-hud">分數: <span id="score-val">0</span> | 豆芽: <span id="sprout-val">0</span>/10</div>
+
+                <!-- 左右/上虛擬控制按鈕列 -->
+                <div class="game-controls-bar">
+                    <div class="control-group">
+                        <button class="ctrl-btn" onmousedown="pressKey('a')" onmouseup="releaseKey('a')" ontouchstart="pressKey('a')" ontouchend="releaseKey('a')">◀</button>
+                        <button class="ctrl-btn" onmousedown="pressKey('d')" onmouseup="releaseKey('d')" ontouchstart="pressKey('d')" ontouchend="releaseKey('d')">▶</button>
+                    </div>
+                    <div class="control-group">
+                        <button class="ctrl-btn" onmousedown="pressKey('w')" onmouseup="releaseKey('w')" ontouchstart="pressKey('w')" ontouchend="releaseKey('w')">▲</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 聯絡資訊 (第 9 頁) -->
+        <div class="page" id="page-8">
+            <video class="bg-video" autoplay muted loop playsinline><source src="image/background.mp4" type="video/mp4"></video>
+            <div class="end-content-centered">
+                <h2>聯絡資訊</h2>
+                <div class="info-box">
+                    <p>信箱: xqing08071111@gmail.com</p>
+                    <p>社群:xqing.-.1002</p>
+                    <p>相關資訊:觸碰底下名片可聽到我們的聲音</p>
+
+                </div>
+                <div class="photo-frame-container">
+                    <div class="photo-frame" onclick="playPhotoAudio('image/蔡仁俊.m4a')"><img src="image/1.PNG" alt="照片1"></div>
+                    <div class="photo-frame" onclick="playPhotoAudio('image/江昱憲.m4a')"><img src="image/2.jpg" alt="照片2"></div>
+                    <div class="photo-frame" onclick="playPhotoAudio('image/林孟蓁.m4a')"><img src="image/3.PNG" alt="照片3"></div>
+                    <div class="photo-frame" onclick="playPhotoAudio('image/林姍魚.m4a')"><img src="image/4.PNG" alt="照片4"></div>
+                    <div class="photo-frame" onclick="playPhotoAudio('image/監獄和.m4a')"><img src="image/5.PNG" alt="照片5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁面控制與互動腳本 -->
+    <script>
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.page');
+        const navItems = document.querySelectorAll('.nav-item');
+        const bgMusic = document.getElementById('bg-music');
+        const gameMusic = document.getElementById('game-music');
+
+        const soundSun = document.getElementById('sound-sun');
+        const soundSprout = document.getElementById('sound-sprout');
+        const soundHazard = document.getElementById('sound-hazard');
+        const soundVictory = document.getElementById('sound-victory');
+
+        function playSound(audioEl) {
+            if (audioEl) {
+                audioEl.currentTime = 0;
+                audioEl.play().catch(e => console.log("音效播放失敗:", e));
+            }
+        }
+
+        window.addEventListener('load', () => {
+            bgMusic.play().catch(() => {
+                document.body.addEventListener('click', () => {
+                    if (currentPage === 7) {
+                        gameMusic.play().catch(() => {});
+                    } else {
+                        bgMusic.play().catch(() => {});
+                    }
+                }, { once: true });
+            });
+        });
+
+        let currentPhotoAudio = null;
+        function playPhotoAudio(audioSrc) {
+            if (currentPhotoAudio) { currentPhotoAudio.pause(); currentPhotoAudio.currentTime = 0; }
+            currentPhotoAudio = new Audio(audioSrc);
+            currentPhotoAudio.play().catch(e => console.log("音頻播放失敗:", e));
+        }
+
+        const charactersMeta = [
+            { name: "小喨 (守衛者)", img: "image/IMG_1547.PNG" },
+            { name: "小虹 (競選者)", img: "image/IMG_1549.PNG" },
+            { name: "小雪 (調停者)", img: "image/IMG_1550.PNG" },
+            { name: "小陰 (深思者)", img: "image/IMG_1690.PNG" }
+        ];
+
+        function goToPage(pageIndex) {
+            currentPage = pageIndex;
+            updateView();
+            if (pageIndex !== 6) { resetQuiz(); }
+            if (pageIndex !== 8 && currentPhotoAudio) { currentPhotoAudio.pause(); currentPhotoAudio.currentTime = 0; }
+            
+            if (pageIndex === 7) {
+                bgMusic.pause();
+                gameMusic.currentTime = 0;
+                gameMusic.play().catch(e => console.log("遊戲音樂播放失敗:", e));
+            } else {
+                gameMusic.pause();
+                gameMusic.currentTime = 0;
+                bgMusic.play().catch(e => console.log("背景音樂播放失敗:", e));
+            }
+
+            if (pageIndex !== 7 && gameRunning) {
+                gameRunning = false;
+                document.getElementById('game-intro-overlay').style.display = 'flex';
+                document.getElementById('game-victory-overlay').style.display = 'none';
+                document.getElementById('game-over-overlay').style.display = 'none';
+            }
+        }
+
+        function updateView() {
+            pages.forEach((page, index) => {
+                page.classList.toggle('active', index === currentPage);
+                if (index !== currentPage) {
+                    page.querySelectorAll('.dialogue-box').forEach(d => d.classList.remove('show'));
+                }
+            });
+            navItems.forEach((item, index) => {
+                item.classList.toggle('active', index === currentPage);
+            });
+        }
+
+        function toggleDialogue(element) {
+            element.querySelector('.dialogue-box').classList.toggle('show');
+        }
+
+        function playLogoAnimation() {
+            goToPage(0);
+            const overlay = document.getElementById('logo-anim-overlay');
+            const video = document.getElementById('logo-anim-video');
+            overlay.classList.add('active');
+            video.currentTime = 0;
+            video.play();
+        }
+
+        document.getElementById('logo-anim-video').addEventListener('ended', () => {
+            document.getElementById('logo-anim-overlay').classList.remove('active');
+        });
+
+        function playPetVideo(videoSrc) {
+            const overlay = document.getElementById('pet-anim-overlay');
+            const video = document.getElementById('pet-anim-video');
+            video.src = videoSrc;
+            overlay.classList.add('active');
+            video.currentTime = 0;
+            video.play();
+        }
+
+        document.getElementById('pet-anim-video').addEventListener('ended', () => {
+            const overlay = document.getElementById('pet-anim-overlay');
+            overlay.classList.remove('active');
+            document.getElementById('pet-anim-video').src = "";
+        });
+
+        // 心理測驗相關邏輯 (含上一題返回功能)
+        let currentQuizState = 'ask_name';
+        let userName = '';
+        let currentQIndex = 0;
+        let userScores = [0, 0, 0, 0];
+        let userAnswerHistory = [];
+        let finalMatchedChar = null;
+        const questionsList = [
+                    { question: "第 1 題：心目中對於好天氣的期望？", options: [{ text: "☀️ 陽光普照的大晴天", type: 1 }, { text: "🌧️ 雷鳴四響的雷雨天", type: 0 }, { text: "❄️ 帶點寒冷的小初雪", type: 2 }, { text: "☁ 微風徐徐的陰雨天", type: 3 }] },
+            { question: "第 2 題：下列哪一種情境最符合您的理想？", options: [{ text: "躲在房間聽著外頭的暴雨聲", type: 0 }, { text: "與朋友從事戶外活動", type: 1 }, { text: "寒冷的天氣中喝著一杯熱飲", type: 2 }, { text: "陰天找個安靜的圖書館獨自活動", type: 3 }] },
+            { question: "第 3 題：感到心情不好時的第一反應？", options: [{ text: "尋找可以安慰心靈的物品", type: 0 }, { text: "大方的向朋友敘述處境", type: 1 }, { text: "觀察周圍是否有人察覺到自己", type: 2 }, { text: "戴起耳機聽聽音樂", type: 3 }] },
+            { question: "第 4 題：理想放鬆去處？", options: [{ text: "溫馨房間", type: 0 }, { text: "大草地", type: 1 }, { text: "雪地森林", type: 2 }, { text: "安靜角落", type: 3 }] },
+            { question: "第 5 題：最喜歡從事的活動？", options: [{ text: "觀看影片", type: 0 }, { text: "參與多人活動", type: 1 }, { text: "寫日記", type: 2 }, { text: "看書聽音樂", type: 3 }] }
+        ];
+        
+
+
+        function renderQuiz() {
+            const box = document.getElementById('quiz-box');
+            const resultArea = document.getElementById('quiz-result-area');
+            if (currentQuizState === 'ask_name') {
+                box.style.display = 'block'; resultArea.style.display = 'none';
+                box.innerHTML = `<h3 style="font-size: 2rem; margin-bottom: 20px;">請輸入暱稱開始心理測驗：</h3><div style="display:flex; gap:15px; justify-content:center;"><input type="text" id="user-nickname-input" placeholder="請在此輸入您的暱稱..." style="padding:15px; font-size:1.2rem; border-radius:12px; border:2px solid #ff477e; background:#fff9fb;"><button onclick="startQuizFromNickname()" style="background:#ff8fab; color:white; border:none; padding:0 30px; border-radius:12px; font-weight:bold; cursor:pointer;">開始</button></div>`;
+                return;
+            }
+            if (currentQuizState === 'question') {
+                box.style.display = 'block'; resultArea.style.display = 'none';
+                const q = questionsList[currentQIndex];
+                let html = `<div class="quiz-progress">第 ${currentQIndex + 1} 題 / 共 5 題</div><h3>${q.question}</h3><div class="quiz-options" id="quiz-options"></div>`;
+                
+                if (currentQIndex > 0) {
+                    html += `<div style="margin-top: 25px;"><button class="quiz-prev-btn" onclick="prevQuizQuestion()">上一題</button></div>`;
+                }
+
+                box.innerHTML = html;
+                const optC = document.getElementById('quiz-options');
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button'); btn.className = 'quiz-option-btn'; btn.textContent = opt.text;
+                    btn.onclick = () => {
+                        userAnswerHistory[currentQIndex] = opt.type;
+                        userScores[opt.type]++;
+                        currentQIndex++;
+                        if(currentQIndex >= questionsList.length) currentQuizState='result';
+                        renderQuiz();
+                    };
+                    optC.appendChild(btn);
+                });
+                return;
+            }
+            if (currentQuizState === 'result') {
+                box.style.display = 'none'; resultArea.style.display = 'flex';
+                let maxI = 0, maxV = userScores[0];
+                for (let i=1; i<userScores.length; i++) { if(userScores[i]>maxV) { maxV=userScores[i]; maxI=i; } }
+                finalMatchedChar = charactersMeta[maxI];
+                document.getElementById('matched-char-img').src = finalMatchedChar.img;
+                document.getElementById('matched-char-name').textContent = `${userName} 的命運角色：${finalMatchedChar.name}`;
+                loadQuizComments();
+            }
+        }
+
+        function prevQuizQuestion() {
+            if (currentQIndex > 0) {
+                let lastType = userAnswerHistory[currentQIndex - 1];
+                if (lastType !== undefined) { userScores[lastType]--; }
+                currentQIndex--;
+                renderQuiz();
+            }
+        }
+
+        function startQuizFromNickname() {
+            const name = document.getElementById('user-nickname-input').value.trim();
+            if(!name) { alert("請輸入暱稱！"); return; }
+            userName = name; currentQuizState = 'question'; currentQIndex = 0; userScores = [0,0,0,0]; userAnswerHistory = []; renderQuiz();
+        }
+        function resetQuiz() { currentQuizState = 'ask_name'; userName = ''; currentQIndex = 0; userScores = [0,0,0,0]; userAnswerHistory = []; renderQuiz(); }
+        function submitQuizComment() {
+            const text = document.getElementById('quiz-user-comment').value.trim();
+            if(!text) { alert("請輸入留言！"); return; }
+            const cObj = { name: userName||"訪客", text: text, charName: finalMatchedChar?finalMatchedChar.name:"訪客", charImg: finalMatchedChar?finalMatchedChar.img:charactersMeta[0].img };
+            let comments = JSON.parse(localStorage.getItem('quizGridCommentsV2')||'[]');
+            comments.unshift(cObj); localStorage.setItem('quizGridCommentsV2', JSON.stringify(comments));
+            
+            /* ========================================================== */
+            /* 📧 [EmailJS 傳送設定區] 請在此填入您的【Service ID】與【Template ID】 */
+            /* ========================================================== */
+            emailjs.send("service_cxhcreb", "template_mqz0lnn", { 
+                user_name: cObj.name, 
+                user_comment: cObj.text, 
+                matched_character: cObj.charName 
+            });
+
+            document.getElementById('quiz-user-comment').value = ''; loadQuizComments();
+        }
+        function loadQuizComments() {
+            const grid = document.getElementById('quiz-comment-grid');
+            const comments = JSON.parse(localStorage.getItem('quizGridCommentsV2')||'[]');
+            grid.innerHTML = '';
+            comments.forEach(c => {
+                grid.innerHTML += `<div class="quiz-comment-card"><div style="font-weight:bold; color:#ff477e;">${c.name}</div><p>${c.text}</p><div class="card-character-badge"><img src="${c.charImg}"><span>${c.charName}</span></div></div>`;
+            });
+        }
+        renderQuiz(); updateView();
+
+
+
+        /* ========================================================== */
+        /* 🎮 跑酷遊戲核心邏輯區                                        */
+        /* ========================================================== */
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+            ctx.scale(dpr, dpr);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const bgImg = new Image(); bgImg.src = "image/IMG_1849.jpg";
+        const playerImg = new Image(); playerImg.src = "image/IMG_1836.PNG";
+        const sunImg = new Image(); sunImg.src = "image/太陽.png";
+        const sproutImg = new Image(); sproutImg.src = "image/草 (1).png";
+        const hazardImg = new Image(); hazardImg.src = "image/111232323.png";
+        const imgFinish = new Image(); imgFinish.src = "image/IMG_1837.PNG";
+
+        const platformImg = new Image(); platformImg.src = "image/platform.png";
+        const groundImg = new Image(); groundImg.src = "image/草.png";
+
+        let gameRunning = false;
+        let score = 0;
+        let sproutCount = 0;
+        let cameraX = 0;
+
+        let player = {
+            x: 260, y: window.innerHeight - 350, width: 130, height: 130, 
+            vx: 0, vy: 0, speed: 7, jumpPower: -15, gravity: 0.6,
+            facing: 'right'
+        };
+
+        let jumpCount = 0;
+        const maxJumps = 2;
+        let keys = { left: false, right: false, up: false };
+
+        function pressKey(k) {
+            if(k==='a') keys.left = true;
+            if(k==='d') keys.right = true;
+            if(k==='w') {
+                keys.up = true;
+                if(jumpCount < maxJumps) {
+                    player.vy = player.jumpPower;
+                    jumpCount++;
+                }
+            }
+        }
+        function releaseKey(k) {
+            if(k==='a') keys.left = false;
+            if(k==='d') keys.right = false;
+            if(k==='w') keys.up = false;
+        }
+
+        // 👈 完美綁定 A、D 鍵與方向鍵操控
+        window.addEventListener('keydown', e => {
+            if(currentPage === 7) {
+                if(e.key==='a' || e.key==='A' || e.key==='ArrowLeft') pressKey('a');
+                if(e.key==='d' || e.key==='D' || e.key==='ArrowRight') pressKey('d');
+                if(e.key==='w' || e.key==='W' || e.key==='ArrowUp' || e.key===' ') pressKey('w');
+            }
+        });
+        window.addEventListener('keyup', e => {
+            if(currentPage === 7) {
+                if(e.key==='a' || e.key==='A' || e.key==='ArrowLeft') releaseKey('a');
+                if(e.key==='d' || e.key==='D' || e.key==='ArrowRight') releaseKey('d');
+                if(e.key==='w' || e.key==='W' || e.key==='ArrowUp' || e.key===' ') releaseKey('w');
+            }
+        });
+
+        let items = [];
+        let platforms = [];
+        let hazards = [];
+        const worldWidth = 10000;
+
+        function initGameItems() {
+            items = [];
+            platforms = [];
+            hazards = [];
+            sproutCount = 0;
+
+            for (let px = 400; px < 9200; px += 350) {
+                let pHeight = window.innerHeight - (320 + Math.floor(Math.random() * 250));
+                let moveType = Math.random() < 0.5 ? 'vertical' : 'horizontal';
+
+                platforms.push({
+                    x: px, y: pHeight, width: 180, height: 25,
+                    startX: px, startY: pHeight,
+                    moveType: moveType,
+                    moveDist: 80 + Math.floor(Math.random() * 60),
+                    speed: 1.2 + Math.random() * 1.5,
+                    dir: 1
+                });
+            }
+
+            for (let hx = 1000; hx < 9200; hx += 850) {
+                let isMoving = Math.random() < 0.5;
+                let moveType = isMoving ? (Math.random() < 0.5 ? 'vertical' : 'horizontal') : 'none';
+                hazards.push({
+                    x: hx, y: window.innerHeight - 330, width: 160, height: 150,
+                    startX: hx, startY: window.innerHeight - 330,
+                    moveType: moveType,
+                    moveDist: 90,
+                    speed: 2,
+                    dir: 1
+                }); 
+            }
+
+            const fullPool = [
+                { type: 'mc', q: "為什麼下雨前天空通常會變得比較陰暗？", options: ["水滴與雲層反射大量陽光", "烏雲遮蔽且對流旺盛", "地球旋轉變快"], ans: 1, info: "厚重的雲層會遮蔽陽光並散射光線，當水分聚集時能見度隨之降低，使天空顯得陰暗。" },
+                { type: 'mc', q: "晴天時心情通常比較愉快，主要是因為大腦分泌了哪種快樂荷爾蒙？", options: ["血清素 (Serotonin)", "腎上腺素", "褪黑激素"], ans: 0, info: "陽光照射視網膜會刺激大腦神經傳導物質—血清素的分泌，讓人感到愉悅與充滿活力。" },
+                { type: 'mc', q: "彩虹通常會出現在雨後的原因是？", options: ["陽光透過雨滴產生折射與反射", "雲中的靜電反應", "空氣中水分蒸發"], ans: 0, info: "陽光穿過空氣中微小水滴時，會經過折射、反射與色散，形成了七彩光譜。" },
+                { type: 'mc', q: "冬季日照時間變短，容易讓人產生輕微憂鬱，這被稱為什麼？", options: ["季節性情緒失調 (SAD)", "冬季過敏症", "氣溫適應障礙"], ans: 0, info: "冬季日照減少會影響體內生理時鐘與荷爾蒙平衡，導致情緒低落與季節性憂鬱。" },
+                { type: 'mc', q: "雷雨天時空氣中常聞到一股特殊的清新氣味，是因為產生了什麼氣體？", options: ["臭氧 (Ozone)", "二氧化碳", "甲烷"], ans: 0, info: "閃電的高壓電解會將空氣中的氧氣分解並重組為微量臭氧，帶來雨後的清新氣息。" },
+                { type: 'mc', q: "微風吹拂與舒適的氣溫最適合人類進行哪種調節？", options: ["自律神經放鬆", "肌肉高度收縮", "體溫極速飆升"], ans: 0, info: "溫和舒適的氣候環境能協助副交感神經運作，降低焦慮並達到身心放鬆。" },
+                { type: 'mc', q: "早晨的露水是怎麼形成的？", options: ["地面水氣冷凝成小水滴", "植物自己分泌的汗水", "天空直接滴下的雨水"], ans: 0, info: "夜間地面輻射冷卻，空氣中飽和水氣接觸到冰冷葉片或物體表面凝結成露水。" },
+                { type: 'mc', q: "情緒如天氣般多變，最佳的心理調適方法是？", options: ["接納並溫柔對待自己的心情", "強迫自己立刻開心起來", "完全封閉不與人互動"], ans: 0, info: "心理學建議像欣賞陰晴圓缺般接納自己的情緒起伏，心靈才能保持健康。" },
+                { type: 'mc', q: "氣象學上，颱風眼通常具有什麼特徵？", options: ["無風晴朗、雲量稀少", "狂風暴雨、雷電交加", "降雪結冰"], ans: 0, info: "颱風眼內部因強烈離心力使氣流下沉，通常風平浪靜、天空放晴。" },
+                { type: 'mc', q: "當氣壓驟降時，許多人容易感到頭痛或關節痠痛，這主要是因為？", options: ["身體組織受到壓力變化影響", "大腦溫度升高", "視力短暫減弱"], ans: 0, info: "大氣壓力驟降會使人體組織與血管內部微小壓力失衡，引發神經敏感與痠痛。" },
+                { type: 'info', q: "💡 天氣科普小知識 #1", info: "雲其實非常重！一朵中型的積雲重量大約相當於 100 頭大象（約 500 公噸），只是因為水滴極小且浮在上升氣流中才不會掉下來。" },
+                { type: 'info', q: "💡 天氣科普小知識 #2", info: "閃電的溫度極高！一道閃電周圍的空氣溫度可以達到攝氏 30,000 度，比太陽表面還要熱上約 5 倍。" },
+                { type: 'info', q: "💡 天氣科普小知識 #3", info: "雨滴的形狀其實不是淚珠狀！它們在落下時受到空氣阻力，下方會被壓平、上方呈圓弧狀，看起來更像是一塊小漢堡包。" },
+                { type: 'info', q: "💡 天氣科普小知識 #4", info: "世界上下雨最多的地方是在印度果阿邦附近的乞拉朋齊，年降雨量驚人，甚至曾創下一年內下雨超過 22 公尺的世界紀錄。" },
+                { type: 'info', q: "💡 天氣科普小知識 #5", info: "「氣象」與「氣候」不一樣！氣象是指短時間（幾小時到幾天）內的大氣狀態，而氣候則是長期（30年以上）的統計平均。" }
+            ];
+
+            const shuffledPool = [...fullPool].sort(() => 0.5 - Math.random());
+            const selectedTrivia = shuffledPool.slice(0, 10);
+
+            platforms.filter((_, i) => i % 2 === 0).slice(0, 10).forEach((p, idx) => {
+                items.push({ x: p.x + 40, y: p.y - 90, width: 90, height: 90, type: 'sprout', collected: false, data: selectedTrivia[idx], platformRef: p });
+            });
+
+            for (let i = 400; i < 9200; i += 150) {
+                let rx = i + Math.floor(Math.random() * 90);
+                let ry = window.innerHeight - 280 - Math.floor(Math.random() * 380);
+                items.push({ x: rx, y: ry, width: 80, height: 80, type: 'sun', collected: false });
+            }
+        }
+
+        function startGame() {
+            document.getElementById('game-intro-overlay').style.display = 'none';
+            document.getElementById('game-over-overlay').style.display = 'none';
+            score = 0;
+            updateScoreAndLogo(); 
+            player.y = window.innerHeight - 350;
+            player.x = 260; player.vx = 0; player.vy = 0;
+            jumpCount = 0;
+            initGameItems();
+            gameRunning = true;
+            requestAnimationFrame(gameLoop);
+        }
+
+        function restartGame() {
+            document.getElementById('game-victory-overlay').style.display = 'none';
+            startGame();
+        }
+
+        function restartGameFromFail() {
+            document.getElementById('game-over-overlay').style.display = 'none';
+            startGame();
+        }
+
+        function updateScoreAndLogo(newScore) {
+            if (newScore !== undefined) {
+                score = newScore;
+            }
+            document.getElementById('score-val').textContent = score;
+        }
+
+        function gameLoop() {
+            if(!gameRunning) return;
+
+            platforms.forEach(p => {
+                if (p.moveType === 'vertical') {
+                    p.y += p.speed * p.dir;
+                    if (p.y > p.startY + p.moveDist || p.y < p.startY - p.moveDist) p.dir *= -1;
+                } else if (p.moveType === 'horizontal') {
+                    p.x += p.speed * p.dir;
+                    if (p.x > p.startX + p.moveDist || p.x < p.startX - p.moveDist) p.dir *= -1;
+                }
+            });
+
+            hazards.forEach(hz => {
+                if (hz.moveType === 'vertical') {
+                    hz.y += hz.speed * hz.dir;
+                    if (hz.y > hz.startY + hz.moveDist || hz.y < hz.startY - hz.moveDist) hz.dir *= -1;
+                } else if (hz.moveType === 'horizontal') {
+                    hz.x += hz.speed * hz.dir;
+                    if (hz.x > hz.startX + hz.moveDist || hz.x < hz.startX - hz.moveDist) hz.dir *= -1;
+                }
+            });
+
+            player.vx = 0;
+            if(keys.left) { player.vx = -player.speed; player.facing = 'left'; }
+            if(keys.right) { player.vx = player.speed; player.facing = 'right'; }
+
+            player.x += player.vx;
+            if(player.x < 0) player.x = 0;
+            if(player.x > worldWidth - player.width) player.x = worldWidth - player.width;
+
+            player.vy += player.gravity;
+            player.y += player.vy;
+            
+            let groundY = window.innerHeight - 280;
+            let onPlatform = false;
+
+            platforms.forEach(p => {
+                if (player.x + player.width > p.x && player.x < p.x + p.width &&
+                    player.y + player.height >= p.y && player.y + player.height <= p.y + 20 && player.vy >= 0) {
+                    player.y = p.y - player.height;
+                    player.vy = 0;
+                    jumpCount = 0;
+                    onPlatform = true;
+                    if (p.moveType === 'horizontal') {
+                        player.x += p.speed * p.dir;
+                    }
+                }
+            });
+
+            if (!onPlatform && player.y >= groundY) {
+                player.y = groundY;
+                player.vy = 0;
+                jumpCount = 0;
+            }
+
+            cameraX = player.x - window.innerWidth / 3;
+            if(cameraX < 0) cameraX = 0;
+            if(cameraX > worldWidth - window.innerWidth) cameraX = worldWidth - window.innerWidth;
+
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+            if (bgImg.complete && bgImg.naturalWidth !== 0) {
+                ctx.drawImage(bgImg, 0, 0, window.innerWidth, window.innerHeight);
+            } else {
+                ctx.fillStyle = "#87CEEB"; ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+            }
+
+            /* 🧱 繪製動態台階 */
+            platforms.forEach(p => {
+                let screenPx = p.x - cameraX;
+                if(screenPx > -300 && screenPx < window.innerWidth + 300) {
+                    if (platformImg.complete && platformImg.naturalWidth !== 0) {
+                        ctx.drawImage(platformImg, screenPx, p.y, p.width, p.height);
+                    } else {
+                        ctx.fillStyle = "#a78a7f";
+                        ctx.fillRect(screenPx, p.y, p.width, p.height);
+                        ctx.fillStyle = "#81c784";
+                        ctx.fillRect(screenPx, p.y, p.width, 8);
+                    }
+                }
+            });
+
+            /* 🟩 繪製底部地面（雙重保險：有圖片就顯示圖片，沒圖片或載入中則直接繪製經典草地矩形） */
+            let groundDrawY = window.innerHeight - 200;
+            let groundHeight = 200;
+            let groundDrawn = false;
+
+            if (groundImg.complete && groundImg.naturalWidth !== 0) {
+                try {
+                    let pattern = ctx.createPattern(groundImg, 'repeat');
+                    if (pattern) {
+                        ctx.fillStyle = pattern;
+                        ctx.fillRect(0, groundDrawY, window.innerWidth, groundHeight);
+                        groundDrawn = true;
+                    }
+                } catch(e) {}
+            }
+
+            if (!groundDrawn) {
+                ctx.fillStyle = "#61892f";
+                ctx.fillRect(0, groundDrawY, window.innerWidth, groundHeight);
+                ctx.fillStyle = "#4a6b22";
+                ctx.fillRect(0, groundDrawY, window.innerWidth, 30);
+            }
+
+            let finishX = 9400 - cameraX;
+            if (imgFinish.complete && imgFinish.naturalWidth !== 0) {
+                ctx.drawImage(imgFinish, finishX, window.innerHeight - 420, 200, 220);
+            } else {
+                ctx.fillStyle = "#ff477e"; ctx.fillRect(finishX, window.innerHeight - 420, 40, 220);
+            }
+
+            hazards.forEach(hz => {
+                let screenX = hz.x - cameraX;
+                if(screenX > -150 && screenX < window.innerWidth + 150) {
+                    if (hazardImg.complete && hazardImg.naturalWidth !== 0) {
+                        ctx.drawImage(hazardImg, screenX, hz.y, hz.width, hz.height);
+                    } else {
+                        ctx.fillStyle = "#555"; ctx.fillRect(screenX, hz.y, hz.width, hz.height);
+                    }
+
+                    if(player.x < hz.x + hz.width - 15 && player.x + player.width > hz.x + 15 &&
+                       player.y < hz.y + hz.height - 10 && player.y + player.height > hz.y) {
+                        gameRunning = false;
+                        playSound(soundHazard);
+                        document.getElementById('game-over-overlay').style.display = 'flex';
+                        return;
+                    }
+                }
+            });
+
+            items.forEach(item => {
+                if(item.collected) return;
+                if (item.type === 'sprout' && item.platformRef) {
+                    item.x = item.platformRef.x + 40;
+                    item.y = item.platformRef.y - 90;
+                }
+
+                let screenX = item.x - cameraX;
+                if(screenX > -150 && screenX < window.innerWidth + 150) {
+                    if(item.type === 'sun') {
+                        if (sunImg.complete && sunImg.naturalWidth !== 0) {
+                            ctx.drawImage(sunImg, screenX, item.y, item.width, item.height);
+                        } else {
+                            ctx.fillStyle = "gold"; ctx.beginPath(); ctx.arc(screenX+40, item.y+40, 40, 0, Math.PI*2); ctx.fill();
+                        }
+                    } else if(item.type === 'sprout') {
+                        if (sproutImg.complete && sproutImg.naturalWidth !== 0) {
+                            ctx.drawImage(sproutImg, screenX, item.y, item.width, item.height);
+                        } else {
+                            ctx.fillStyle = "green"; ctx.fillRect(screenX, item.y, item.width, item.height);
+                        }
+                    }
+
+                    if(player.x < item.x + item.width && player.x + player.width > item.x &&
+                       player.y < item.y + item.height && player.y + player.height > item.y) {
+                        item.collected = true;
+                        if(item.type === 'sun') {
+                            playSound(soundSun);
+                            updateScoreAndLogo(score + 10);
+                        } else if(item.type === 'sprout') {
+                            playSound(soundSprout);
+                            if (sproutCount < 10) {
+                                sproutCount++;
+                                document.getElementById('sprout-val').textContent = sproutCount;
+                            }
+                            triggerSproutQuiz(item.data);
+                        }
+                    }
+                }
+            });
+
+            let playerScreenX = player.x - cameraX;
+            if (playerImg.complete && playerImg.naturalWidth !== 0) {
+                ctx.drawImage(playerImg, playerScreenX, player.y, player.width, player.height);
+            } else {
+                ctx.fillStyle = "#ff8fab"; 
+                ctx.fillRect(playerScreenX, player.y, player.width, player.height);
+            }
+
+            if(player.x >= 9350) {
+                if(score >= 200) {
+                    gameRunning = false;
+                    playSound(soundVictory);
+                    document.getElementById('final-score-text').textContent = `您的最終得分：${score} 分 | 收集小豆芽：${sproutCount}/10 顆`;
+                    document.getElementById('game-victory-overlay').style.display = 'flex';
+                    return;
+                } else {
+                    player.x = 9250;
+                    showToast("⚠️ 分數尚未達到 200 分！請收集更多太陽與答題才能通關！", false);
+                }
+            }
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        function triggerSproutQuiz(data) {
+            gameRunning = false;
+            const modal = document.getElementById('game-quiz-modal');
+            const titleEl = document.getElementById('modal-title');
+            const textEl = document.getElementById('modal-text');
+            const optContainer = document.getElementById('modal-options');
+            optContainer.innerHTML = '';
+
+            if (data.type === 'mc') {
+                titleEl.textContent = "🌱 小豆芽挑戰題";
+                textEl.textContent = data.q;
+                data.options.forEach((optText, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'quiz-option-btn';
+                    btn.textContent = optText;
+                    btn.style.cssText = "padding: 16px; font-size: 1.1rem; border: 2px solid #ff8fab; border-radius: 15px; background: white; cursor: pointer; text-align: left; font-weight: bold;";
+                    btn.onclick = () => {
+                        optContainer.innerHTML = '';
+                        let isCorrect = (idx === data.ans);
+                        if(isCorrect) {
+                            playSound(soundSun);
+                            updateScoreAndLogo(score + 20);
+                        }
+
+                        textEl.innerHTML = `<b style="color: ${isCorrect ? '#51cf66' : '#ff6b6b'}; font-size: 1.3rem;">${isCorrect ? '🎉 答對了！ +20 分' : '❌ 答錯囉！'}</b><br><br>
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; border-left: 5px solid #ff8fab; color: #333;">
+                            <b>📖 觀念解析：</b><br>${data.info}
+                        </div>`;
+
+                        const continueBtn = document.createElement('button');
+                        continueBtn.textContent = "我知道了，繼續冒險！";
+                        continueBtn.style.cssText = "padding: 15px; font-size: 1.2rem; border: none; border-radius: 15px; background: #ff8fab; color: white; font-weight: bold; cursor: pointer; margin-top: 15px;";
+                        continueBtn.onclick = () => {
+                            modal.style.display = 'none';
+                            gameRunning = true;
+                            requestAnimationFrame(gameLoop);
+                        };
+                        optContainer.appendChild(continueBtn);
+                    };
+                    optContainer.appendChild(btn);
+                });
+            } else if (data.type === 'info') {
+                titleEl.textContent = data.q;
+                textEl.innerHTML = `<div style="background: #f8f9fa; padding: 18px; border-radius: 12px; border-left: 5px solid #51cf66; color: #333;"><b>📖 科普小知識解析：</b><br>${data.info}</div>`;
+                
+                const btn = document.createElement('button');
+                btn.textContent = "吸收知識！ (+15 分)";
+                btn.style.cssText = "padding: 16px; font-size: 1.2rem; border: none; border-radius: 15px; background: #ff8fab; color: white; font-weight: bold; cursor: pointer; text-align: center;";
+                btn.onclick = () => {
+                    playSound(soundSun);
+                    updateScoreAndLogo(score + 15);
+                    modal.style.display = 'none';
+                    gameRunning = true;
+                    requestAnimationFrame(gameLoop);
+                };
+                optContainer.appendChild(btn);
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        function showToast(msg, isCorrect) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `position: fixed; top: 40px; left: 50%; transform: translateX(-50%); background: ${isCorrect ? '#51cf66' : '#ff6b6b'}; color: white; padding: 18px 35px; border-radius: 18px; font-size: 1.3rem; font-weight: bold; z-index: 9999; box-shadow: 0 8px 20px rgba(0,0,0,0.4);`;
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+    </script>
+    <!-- 🔤 載入並套用下載字體（純新增，不修改原有程式碼） -->
+<style>
+
+<!-- 🔤 載入並套用下載字體（純新增，不修改原有程式碼） -->
+@font-face {
+    font-family: "KeinanPop";
+    src: url("image/keinan.ttf") format("truetype"),
+         url("image/keinan.otf") format("opentype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "HuninnFont";
+    src: url("image/jf-openhuninn-1.1.ttf") format("truetype"),
+         url("image/jf-openhuninn-1.1.otf") format("opentype");
+    font-display: swap;
+}
+
+*,
+*::before,
+*::after,
+input::placeholder,
+textarea::placeholder {
+    font-family: "KeinanPop", "HuninnFont", "Microsoft JhengHei", "PingFang TC", sans-serif !important;
+}
+</style>
+</style>
+</body>
+</html>
